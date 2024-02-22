@@ -8,29 +8,43 @@ local mapping = require "mapping"
 # Mapping
 
 ## Creation
-You can create a new map by calling `mapping.new(...)`, this will return your map object.
+You can create a new map by calling `mapping.new(...)`, this will return your
+map object.
 
 ```lua
 local map = mapping.new("Overworld")
 ```
 
 ## Resizing
-By default, the map is 0x0x0. This isn't totally helpful, so you can resize it to any size. Do note, however, that the save format can only save up to 65535x65535x65535 blocks (which is a lot already). When resizing, note that this resizes both into the positive and the negative, so if you tell the map to resize to 100x100x100, it will resize to be from -100,-100,-100 to 100,100,100.
+By default, the map is 0x0x0. This isn't totally helpful, so you can resize it
+to any size. Do note, however, that the save format can only save up to
+65535x65535x65535 blocks (which is a lot already). When resizing, note that this
+resizes both into the positive and the negative, so if you tell the map to
+resize to 100x100x100, it will resize to be from -100,-100,-100 to 100,100,100.
 
 ```lua
 map:set_size(100, 100, 100)
 ```
 
 ## Setting map origin
-You can set the map origin to easily work with real-world coordinates, without worrying about the map getting too big. For example, you can set the origin of `2000, 100, 4000`, and the position `2000, 100, 4000` will translate to `0, 0, 0` internally in the map.
+You can set the map origin to easily work with real-world coordinates, without
+worrying about the map getting too big. For example, you can set the origin of
+`2000, 100, 4000`, and the position `2000, 100, 4000` will translate to
+`0, 0, 0` internally in the map.
 ```lua
 map:set_origin(2000, 100, 4000)
 ```
 
 ## Adding information to the map
-There are two ways to add information to the map. The first way is to manually insert data via `map:set_block(...)`, or you can scan directly via either [Advanced Peripherals'](https://www.curseforge.com/minecraft/mc-mods/advanced-peripherals) Geoscanner, or via [Plethora's](https://www.curseforge.com/minecraft/mc-mods/plethora-peripherals) Block Scanner (currently untested). The latter is much simpler, as it requires only setting up the scanners and calling the scan method.
+There are two ways to add information to the map. The first way is to manually
+insert data via `map:set_block(...)`, or you can scan directly via either
+[Advanced Peripherals'](https://www.curseforge.com/minecraft/mc-mods/advanced-peripherals)
+Geoscanner, or via [Plethora's](https://www.curseforge.com/minecraft/mc-mods/plethora-peripherals)
+Block Scanner (currently untested). The latter is much simpler, as it requires
+only setting up the scanners and calling the scan method.
 
-**Note: Setting up the scanners requires either one of the aforementioned scanners to be available as a peripheral.**
+**Note: Setting up the scanners requires either one of the aforementioned**
+**scanners to be available as a peripheral.**
 
 ### Scanning
 ```lua
@@ -44,7 +58,8 @@ if ok then
   map:scan(0, 0, 0)
 end
 ```
-The values passed to `map:scan()` are the position that the scan originated from.
+The values passed to `map:scan()` are the position that the scan originated
+from.
 
 ### Manual insertion
 ```lua
@@ -55,7 +70,11 @@ map:set_run(10, 20, 31, 9, mapping.BlockState.EMPTY) -- mark the blocks from (10
 ```
 
 ## Saving/Loading
-Saving and loading is as simple as calling `map:save()` or `mapping.load()`. The recommended filename extension is `.ccsmap` to differentiate from other map formats.
+Saving and loading is as simple as calling `map:save()` or `mapping.load()`. The
+file extension used should be `.ccsmap` to differentiate from other map formats.
+
+The default save system also expects files to end with `.ccsmap`, and may have
+issues if the file does not end with this extension.
 
 ### Saving
 ```lua
