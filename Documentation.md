@@ -111,7 +111,7 @@ Map:scan(x: number, y: number, z: number): boolean
 ```
 Scans the area around the selected scanner, and adds the data to the map. This
 method requires a scanner to be attached to the computer, and the scanner to be
-set up. See [scanners](#scanners) for more information.
+set up. See [scanners](#Scanners) for more information.
 
 The x, y, and z values are the position that the scan originated from.
 
@@ -201,7 +201,7 @@ file_io.file_iterators.from_list(list: table): fun(last_name: string, last_index
 The from_list file iterator takes a list of file names, and iterates through
 them in order. If the list runs out of names, it will throw an error.
 
-## `scanners`
+## Scanners
 The `scanners` class is used for setting up and using scanners to scan the world
 and add data to the map. This class can automatically determine if Plethora or
 Advanced Peripherals is installed, and use the appropriate scanner.
@@ -211,7 +211,7 @@ You can require the scanners class to use it by calling:
 local scanners = require "mapping.scanners"
 ```
 
-It is a requirement to [setup](#scanners.setup) the scanners before using them.
+It is a requirement to setup the scanners before using them (see below).
 
 ### `scanners.setup`
 ```lua
