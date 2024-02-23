@@ -30,7 +30,7 @@ Saves the map to a file. This method can only be called on a map object.
 
 If the map becomes too large for one file, this function will automatically
 split the map into multiple files, searching for attached drives to save to if
-the main drive is full. This behaviour can be changed, see [file_io](#file_io)
+the main drive is full. This behaviour can be changed, see [file_io](#File-Handling)
 for more information.
 
 ### `Map:set_size`
@@ -130,7 +130,7 @@ Map:volume(): number
 ```
 Returns the total volume of the map.
 
-## `file_io`
+## File Handling
 The `file_io` class is used for reading and writing data to files. It is used
 internally by the `mapping` class, but can be used manually to change the way
 files are read and written.
