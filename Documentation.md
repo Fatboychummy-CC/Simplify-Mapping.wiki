@@ -135,6 +135,11 @@ The `file_io` class is used for reading and writing data to files. It is used
 internally by the `mapping` class, but can be used manually to change the way
 files are read and written.
 
+It can be required by calling:
+```lua
+local file_io = require "mapping.file_io"
+```
+
 ### `file_io.save_map`
 ```lua
 file_io.save_map(map: Map, file_iterator: nil|fun(last_name: string, last_index: number): string): boolean, string?
