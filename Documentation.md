@@ -222,8 +222,6 @@ Plethora or Advanced Peripherals is installed, and use the appropriate scanner.
 
 If no scanners are found, this method will return false, and an error message.
 
-**
-
 ### `scanners.is_setup`
 ```lua
 scanners.is_setup(): boolean
