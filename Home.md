@@ -17,6 +17,6 @@ such as pathfinding or simply mapping out your world.
 
 ## Usage
 
-See the [General Usage](General-Usage.md) page for general instructions on how
+See the [General Usage](General-Usage) page for general instructions on how
 to use this library. Advanced documentation can be found under
-[Documentation](Documentation.md).
+[Documentation](Documentation).
